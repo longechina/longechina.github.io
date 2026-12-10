@@ -68,11 +68,10 @@
 </div>
 </br>
 
-<p>最近在学概率统计，为何学概率统计呢？量化？对我而言，是让其直觉从模糊变得更清晰一点儿，哪怕是一点儿。于是，重头学概率统计。学习数学，我更倾向于从直观上得到洞察，而非公式，更何况，现实中，更多是随机应变，推导计算恐不实际。2024年，我认识一个对知识抱有纯粹热爱的友人。至今，我仍记得他很愿意花时间教我如何在几秒内感觉出 <span class="math">\(\frac{5}{9}\)</span> ，保留到小数点后三位，甚是可爱，尽管这对于成年人来说，是一件非常无聊的行为。<a href="#fn1" class="footnoteRef" id="fnref1"><sup>1</sup></a></p>
-<p>However, there remain a number of concerns about them. One is that it can be quite ch<em>what</em> a neural network is really doing. If one trains it well, it achieves high quality results, but it is challenging to understand how it is doing so. If the network fails, it is hard to understand what went wrong.</p>
-<p>While it is challenging to understand the behavior of deep neural networks in general, it turns out to be much easier to explore low-dimensional deep neural networks – networks that only have a few neurons in each layer. In fact, we can create visualizations to completely understand the behavior and training of such networks. This perspective will allow us to gain deeper intuition about the behavior of neural networks and observe a connection linking neural networks to an area of mathematics called topology.</p>
-<p>A number of interesting things follow from this, including fundamental lower-bounds on the complexity of a neural network capable of classifying certain datasets.</p>
-<h2 id="a-simple-example">A Simple Example</h2>
+<p>最近在学概率统计，为何学概率统计呢？量化？对我而言，是让其直觉从模糊变得更清晰一点儿，哪怕是一点儿。于是，重头学概率统计。学习数学，我更倾向于从直观上得到洞察，而非公式，更何况，现实中，更多是随机应变，推导计算恐不实际。2024年，我记得一个人教我如何在几秒内感觉出 <span class="math">\(\frac{5}{9}\)</span> ，保留到小数点后三位，甚是有趣，尽管这对于大多数成年人来说，是一件非常无聊的行为。<a href="#fn1" class="footnoteRef" id="fnref1"><sup>1</sup></a></p>
+<p>如何从直观上理解概率统计呢？ 然后获得一种直觉学会去如何去处理现实中的随机和不确定呢？<em>如何？</em> 从几何上切入，可能是一个现实的方式？我需要先看到，感受到，而后才能抽象。所以，下面，我将从一维到三维几何图去拆解概率统计。</p>
+<p>首先，什么是随机和不确定？其次，什么是可能？最后，不确定可到确定吗？</p>
+<h2 id="a-simple-example">什么是随机和不确定？</h2>
 <p>Let’s begin with a very simple dataset, two curves on a plane. The network will learn to classify points as belonging to one or the other.</p>
 <div class="centerimgcontainer">
 <img src="img/simple2_data.png" alt style>
