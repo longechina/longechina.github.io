@@ -239,26 +239,11 @@ body.sq-home #footer { border-top: 1px solid var(--hair-warm); }
     height: 100%;
     margin: 0;
     object-fit: cover;
-    object-position: 50% 6%;
+    object-position: 50% 4%;
     opacity: .6;
-    /* 略微放大并右移，让人物避开左侧文字区 */
-    transform: scale(1.16) translateX(12%);
-    transform-origin: center center;
 }
 
-/* 左侧压一层同色渐变，保证文字可读；右侧放开露出画 */
-.sq-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(90deg, var(--paper-warm) 0%, var(--paper-warm) 24%, rgba(255, 255, 255, 0) 72%);
-}
-
-html[data-theme="dark"] .sq-hero::after {
-    background: linear-gradient(90deg, var(--paper-warm) 0%, var(--paper-warm) 24%, rgba(17, 17, 16, 0) 72%);
-}
+.sq-hero::after { display: none; }
 
 .sq-hero-inner {
     position: relative;
@@ -648,10 +633,10 @@ html[data-theme="dark"] #footer { border-top-color: var(--hair); }
 html[data-theme="dark"] /* hero */
     .sq-hero { background-color: var(--paper-warm); }
 
-/* 亮色底上原画本身是白纸，0.6 会糊成一片，抬到 0.78 才接近深色下 0.6 的观感 */
-.sq-hero-figure img { opacity: .78; }
+/* 亮色：原画墨线很重，压到 0.34 才不抢文字；深色靠压暗保持 0.6 */
+.sq-hero-figure img { opacity: .34; }
 
-html[data-theme="dark"] .sq-hero-figure img { opacity: .6; filter: brightness(.82) saturate(.92); }
+html[data-theme="dark"] .sq-hero-figure img { opacity: .6; filter: brightness(.4) saturate(.85); }
 
 html[data-theme="dark"] .sq-lede { color: #9A9A9A; }
 
