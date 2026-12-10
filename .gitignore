@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+._*
+__MACOSX/
+
+# 系统 / 编辑器
+Thumbs.db
+*.swp
+.idea/
+.vscode/
