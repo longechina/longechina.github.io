@@ -434,3 +434,4 @@ body.sq-archive h1 {
 
 body.sq-archive #content { font-family: var(--sans); }
 body.sq-archive #body p { font-size: 16px; color: #4A4A4A; }
+#content .container>.row:has(>.col-md-4:empty){display:flex;justify-content:center;}#content .container>.row:has(>.col-md-4:empty)>.col-md-4:empty{display:none;}#content .container>.row:has(>.col-md-4:empty)>.col-md-8{float:none;}
