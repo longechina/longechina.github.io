@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 
 <head>
+    <script>document.documentElement.setAttribute("data-theme",(function(){try{var p=localStorage.getItem("longe-theme")||"auto";if(p==="light"||p==="dark")return p;return (window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}catch(e){return "light"}})());</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>longe</title>
@@ -12,6 +13,7 @@
     <link rel="stylesheet" href="./css/notes.css" />
 
     <link rel="icon" href="./favicon.ico" />
+<script src="js/theme.js" defer></script>
 </head>
 
 <body class="sq-home">
@@ -39,7 +41,9 @@
                 </div>
             </div>
         </div>
-        <img class="sq-hero-art" src="./images/zhangdaqian-shizhu.png" alt="张大千《修竹仕女》" />
+        <div class="sq-hero-figure">
+            <img src="./images/hero-shinv.png" alt="张大千《修竹仕女》" />
+        </div>
     </header>
 
     <section class="sq-list" id="posts">

@@ -13,7 +13,7 @@
     --paper: #FFFFFF;
     --paper-warm: #FFFFFF;
     --accent: #A33A2E;
-    --sans: "Helvetica Neue", Helvetica, Arial, "KaiTi", "STKaiti", "AR PL UKai CN", sans-serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, "Kaiti SC", "楷体-简", "Kaiti TC", "KaiTi", "STKaiti", "AR PL UKai CN", sans-serif;
 }
 
 html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
@@ -116,25 +116,45 @@ body.sq-home #footer { border-top: 1px solid var(--hair-warm); }
 .sq-hero {
     position: relative;
     min-height: 100vh;
-    background-image: url("../images/zhangdaqian-shizhu.png");
-    background-repeat: no-repeat;
-    background-position: right top;
-    background-size: auto 100%;
     background-color: var(--paper-warm);
     display: flex;
     align-items: center;
+    overflow: hidden;
 }
 
-.sq-hero::after {
-    /* keeps text legible without touching the painting itself */
-    content: "";
+/* 右侧人物图：整栏铺满、居中裁切（默认露头与上半身） */
+.sq-hero-figure {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .88) 30%, rgba(255, 255, 255, 0) 56%);
-    pointer-events: none;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 46vw;
+    max-width: 820px;
+    overflow: hidden;
 }
 
-.sq-hero-art { display: none; }
+.sq-hero-figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: 50% 8%;
+}
+
+.sq-hero::after { display: none; }
+
+/* 中屏：图栏收窄一点，避免压到文字 */
+@media (max-width: 1200px) {
+    .sq-hero-figure { width: 42vw; }
+}
+
+@media (max-width: 1040px) {
+    .sq-hero-figure {
+        width: 38vw;
+        opacity: .96;
+    }
+}
 
 .sq-hero-inner {
     position: relative;
@@ -279,19 +299,22 @@ body.sq-home #footer { border-top: 1px solid var(--hair-warm); }
     .sq-hero {
         min-height: 0;
         display: block;
-        background-image: none;
         padding-bottom: 8px;
     }
-    .sq-hero::after { display: none; }
     .sq-hero-inner { padding: 64px 24px 0; }
 
-    .sq-hero-art {
-        display: block;
-        width: 74%;
-        max-width: 360px;
+    .sq-hero-figure {
+        position: static;
+        width: 100%;
+        max-width: none;
+        margin: 32px 0 0;
+    }
+
+    .sq-hero-figure img {
+        width: 100%;
         height: auto;
-        margin: 34px 0 0 auto;
-        padding-right: 24px;
+        object-fit: initial;
+        object-position: initial;
     }
 
     .sq-hero h1 {
@@ -307,10 +330,10 @@ body.sq-home #footer { border-top: 1px solid var(--hair-warm); }
 }
 
 /* nav link contrast */
-.sq-link { color: #5C574D !important; }
+.sq-link { color: #6B6B6B !important; }
 .sq-link:hover { color: var(--accent) !important; }
 
-.sq-link { font-size: 14px; letter-spacing: .06em; color: #4E4A42 !important; }
+.sq-link { font-size: 14px; letter-spacing: .06em; color: #666666 !important; }
 .sq-item .sq-tag { color: #8A8A8A; font-size: 12.5px; letter-spacing: .06em; }
 
 /* ---------- index cards ---------- */
@@ -453,15 +476,12 @@ body.sq-archive #body p { font-size: 16px; color: #4A4A4A; }
     float: none;
 }
 
-/* ---------- dark mode — 跟随系统 ----------
-   prefers-color-scheme: dark 时把外壳与正文染成墨底白字，
-   文章里的图片保持原样（纸本线稿在白底上才有墨色层次）。
-   -------------------------------------------------- */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --ink: #E8E4DB;
-        --grey: #8C877D;
-        --light: #3A3A38;
+/* 深色：只在 html[data-theme="dark"] 时生效（由 js/theme.js 控制） */
+
+html[data-theme="dark"] {
+        --ink: #E8E8E8;
+        --grey: #8A8A8A;
+        --light: #3A3A3A;
         --hair: #2A2A2A;
         --hair-warm: #2A2A2A;
         --paper: #111110;
@@ -470,85 +490,155 @@ body.sq-archive #body p { font-size: 16px; color: #4A4A4A; }
         color-scheme: dark;
     }
 
-    html { background: #111110; }
+html[data-theme="dark"] { background: #111110; }
 
-    body {
+html[data-theme="dark"] body {
         background: var(--paper);
         color: var(--ink);
         border-top-color: #242424;
     }
 
-    nav.site-nav,
-    body.sq-home nav.site-nav {
+html[data-theme="dark"] nav.site-nav,
+html[data-theme="dark"] body.sq-home nav.site-nav {
         background: rgba(17, 17, 16, .92);
         border-bottom-color: var(--hair);
     }
 
-    .sq-brand,
-    .sq-card-title,
-    .sq-item .sq-title,
-    .sq-hero h1,
-    .sq-hero-nav a,
-    body.sq-archive h1,
-    #content h1, #content h2, #content h3,
-    #content h4, #content h5, #content h6 {
+html[data-theme="dark"] .sq-brand,
+html[data-theme="dark"] .sq-card-title,
+html[data-theme="dark"] .sq-item .sq-title,
+html[data-theme="dark"] .sq-hero h1,
+html[data-theme="dark"] .sq-hero-nav a,
+html[data-theme="dark"] body.sq-archive h1,
+html[data-theme="dark"] #content h1,
+html[data-theme="dark"] #content h2,
+html[data-theme="dark"] #content h3,
+html[data-theme="dark"] #content h4,
+html[data-theme="dark"] #content h5,
+html[data-theme="dark"] #content h6 {
         color: var(--ink) !important;
     }
 
-    .sq-link { color: #A29D93 !important; }
-    .sq-card-meta { color: #7C776E; }
-    .sq-year { color: #2E2E2C; }
-    .sq-card { background: transparent; border-color: var(--hair); }
-    .sq-card:hover { border-color: #4A4741; }
-    .sq-card-figure { background: #FFFFFF; }
-    .sq-item, .sq-section-head { border-color: var(--hair); }
-    .sq-section-head { border-bottom-color: var(--ink); }
+html[data-theme="dark"] .sq-link { color: #9A9A9A !important; }
 
-    #footer { border-top-color: var(--hair); }
+html[data-theme="dark"] .sq-card-meta { color: #7C776E; }
 
-    /* hero */
+html[data-theme="dark"] .sq-year { color: #2E2E2C; }
+
+html[data-theme="dark"] .sq-card { background: transparent; border-color: var(--hair); }
+
+html[data-theme="dark"] .sq-card:hover { border-color: #4A4741; }
+
+html[data-theme="dark"] .sq-card-figure { background: #FFFFFF; }
+
+html[data-theme="dark"] .sq-item,
+html[data-theme="dark"] .sq-section-head { border-color: var(--hair); }
+
+html[data-theme="dark"] .sq-section-head { border-bottom-color: var(--ink); }
+
+html[data-theme="dark"] #footer { border-top-color: var(--hair); }
+
+html[data-theme="dark"] /* hero */
     .sq-hero { background-color: var(--paper-warm); }
-    .sq-hero::after {
-        background: linear-gradient(90deg, rgba(17,17,16,1) 0%, rgba(17,17,16,.96) 30%, rgba(17,17,16,.62) 58%, rgba(17,17,16,.42) 100%);
-    }
-    .sq-lede { color: #A29D93; }
 
-    /* article body */
-    #content, #content p, #content li, #content div, #content dd, #content dt,
-    #content table, #content td, #content th, .footnotes, .footnotes p {
+html[data-theme="dark"] .sq-hero-figure img { filter: brightness(.82) saturate(.92); }
+
+html[data-theme="dark"] .sq-lede { color: #9A9A9A; }
+
+html[data-theme="dark"] /* article body */
+    #content,
+html[data-theme="dark"] #content p,
+html[data-theme="dark"] #content li,
+html[data-theme="dark"] #content div,
+html[data-theme="dark"] #content dd,
+html[data-theme="dark"] #content dt,
+html[data-theme="dark"] #content table,
+html[data-theme="dark"] #content td,
+html[data-theme="dark"] #content th,
+html[data-theme="dark"] .footnotes,
+html[data-theme="dark"] .footnotes p {
         color: var(--ink);
     }
-    #content a:link, #content a:visited {
-        color: #8E8778;
+
+html[data-theme="dark"] #content a:link,
+html[data-theme="dark"] #content a:visited {
+        color: #9A9A9A;
         border-bottom-color: #45413A;
     }
-    #content a:hover { color: var(--accent); }
-    .info { color: #96918A !important; }
 
-    blockquote {
+html[data-theme="dark"] #content a:hover { color: var(--accent); }
+
+html[data-theme="dark"] .info { color: #999999 !important; }
+
+html[data-theme="dark"] blockquote {
         background: #171716 !important;
         border-left: 2px solid var(--accent);
         border-radius: 0;
         color: var(--ink);
     }
 
-    pre {
+html[data-theme="dark"] pre {
         background: #F5F5F2 !important;
         color: #1A1A1A;
     }
-    pre code { background: transparent !important; color: #1A1A1A; }
-    code { background: #E9E7E1; color: #1A1A1A; }
 
-    #content img { opacity: .92; }
-    .sq-grid .sq-card-figure img { opacity: 1; }
+html[data-theme="dark"] pre code { background: transparent !important; color: #1A1A1A; }
 
-    #footnotediv {
+html[data-theme="dark"] code { background: #E9E7E1; color: #1A1A1A; }
+
+html[data-theme="dark"] #content img { opacity: .92; }
+
+html[data-theme="dark"] .sq-grid .sq-card-figure img { opacity: 1; }
+
+html[data-theme="dark"] #footnotediv {
         background: #1A1A18;
         border-color: #3A3833;
         color: var(--ink);
         box-shadow: #000 0 0 10px;
     }
 
-    /* 正文里少数写死的深色文字（目录、脚注标记等） */
-    #toc-wrapper, #toc-wrapper a { color: #9A948A !important; }
+html[data-theme="dark"] /* 正文里少数写死的深色文字（目录、脚注标记等） */
+    #toc-wrapper,
+html[data-theme="dark"] #toc-wrapper a { color: #9A9A9A !important; }
+
+
+
+/* ---------- 中文一律楷体 ----------
+   拉丁字母仍走各元素原本的字体，只有中文字符落到楷体：
+   macOS 用 Kaiti SC（楷体-简），Windows 用 KaiTi，Linux 兜底 AR PL UKai。
+   ------------------------------------------------------------------ */
+body,
+#content, #content p, #content li, #content div, #content dd, #content dt,
+#content h1, #content h2, #content h3, #content h4, #content h5, #content h6,
+#content blockquote, #content td, #content th, #content ul, #content ol,
+#content .info, #content .caption, #content .footnotes,
+#body, #body p, #body li, #body a, #body div {
+    font-family: 'CMS', 'Droid Sans', Helvetica, Arial,
+                 "Kaiti SC", "楷体-简", "Kaiti TC", "KaiTi", "STKaiti", "AR PL UKai CN",
+                 serif;
+}
+
+/* ---------- 配色切换按钮 ---------- */
+html { color-scheme: light; }
+
+.sq-theme {
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: .08em;
+    line-height: 1;
+    color: var(--grey);
+    background: transparent;
+    border: 1px solid var(--hair);
+    border-radius: 2px;
+    padding: 5px 10px 4px;
+    margin-right: 18px;
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease;
+}
+
+.sq-theme:hover { color: var(--accent); border-color: var(--accent); }
+.sq-theme:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+    .sq-theme { margin-right: 12px; font-size: 12px; padding: 4px 8px 3px; }
 }
