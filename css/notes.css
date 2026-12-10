@@ -434,5 +434,121 @@ body.sq-archive h1 {
 
 body.sq-archive #content { font-family: var(--sans); }
 body.sq-archive #body p { font-size: 16px; color: #4A4A4A; }
-#content .container>.row:has(>.col-md-4:empty){display:flex;justify-content:center;}#content .container>.row:has(>.col-md-4:empty)>.col-md-4:empty{display:none;}#content .container>.row:has(>.col-md-4:empty)>.col-md-8{float:none;}
-#content .container>.row:has(>.col-md-4:empty){display:flex;justify-content:center;}#content .container>.row:has(>.col-md-4:empty)>.col-md-4:empty{display:none;}#content .container>.row:has(>.col-md-4:empty)>.col-md-8{float:none;}
+
+/* ---------- article column: 没有目录的页面，正文列居中 ------------------
+   原模板是 bootstrap 的 col-md-8 + 一个空的 col-md-4，
+   空列会把正文顶到左边、右侧留出 1/3 的死空白。
+   这里只在「右侧那一列是空的」页面上把正文列居中，正文排版不动。
+   ---------------------------------------------------------------------- */
+#content .container > .row:has(> .col-md-4:empty) {
+    display: flex;
+    justify-content: center;
+}
+
+#content .container > .row:has(> .col-md-4:empty) > .col-md-4:empty {
+    display: none;
+}
+
+#content .container > .row:has(> .col-md-4:empty) > .col-md-8 {
+    float: none;
+}
+
+/* ---------- dark mode — 跟随系统 ----------
+   prefers-color-scheme: dark 时把外壳与正文染成墨底白字，
+   文章里的图片保持原样（纸本线稿在白底上才有墨色层次）。
+   -------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #E8E4DB;
+        --grey: #8C877D;
+        --light: #3A3A38;
+        --hair: #2A2A2A;
+        --hair-warm: #2A2A2A;
+        --paper: #111110;
+        --paper-warm: #111110;
+        --accent: #C56A5C;
+        color-scheme: dark;
+    }
+
+    html { background: #111110; }
+
+    body {
+        background: var(--paper);
+        color: var(--ink);
+        border-top-color: #242424;
+    }
+
+    nav.site-nav,
+    body.sq-home nav.site-nav {
+        background: rgba(17, 17, 16, .92);
+        border-bottom-color: var(--hair);
+    }
+
+    .sq-brand,
+    .sq-card-title,
+    .sq-item .sq-title,
+    .sq-hero h1,
+    .sq-hero-nav a,
+    body.sq-archive h1,
+    #content h1, #content h2, #content h3,
+    #content h4, #content h5, #content h6 {
+        color: var(--ink) !important;
+    }
+
+    .sq-link { color: #A29D93 !important; }
+    .sq-card-meta { color: #7C776E; }
+    .sq-year { color: #2E2E2C; }
+    .sq-card { background: transparent; border-color: var(--hair); }
+    .sq-card:hover { border-color: #4A4741; }
+    .sq-card-figure { background: #FFFFFF; }
+    .sq-item, .sq-section-head { border-color: var(--hair); }
+    .sq-section-head { border-bottom-color: var(--ink); }
+
+    #footer { border-top-color: var(--hair); }
+
+    /* hero */
+    .sq-hero { background-color: var(--paper-warm); }
+    .sq-hero::after {
+        background: linear-gradient(90deg, rgba(17,17,16,1) 0%, rgba(17,17,16,.96) 30%, rgba(17,17,16,.62) 58%, rgba(17,17,16,.42) 100%);
+    }
+    .sq-lede { color: #A29D93; }
+
+    /* article body */
+    #content, #content p, #content li, #content div, #content dd, #content dt,
+    #content table, #content td, #content th, .footnotes, .footnotes p {
+        color: var(--ink);
+    }
+    #content a:link, #content a:visited {
+        color: #8E8778;
+        border-bottom-color: #45413A;
+    }
+    #content a:hover { color: var(--accent); }
+    .info { color: #96918A !important; }
+
+    blockquote {
+        background: #171716 !important;
+        border-left: 2px solid var(--accent);
+        border-radius: 0;
+        color: var(--ink);
+    }
+
+    pre {
+        background: #F5F5F2 !important;
+        color: #1A1A1A;
+    }
+    pre code { background: transparent !important; color: #1A1A1A; }
+    code { background: #E9E7E1; color: #1A1A1A; }
+
+    #content img { opacity: .92; }
+    .sq-grid .sq-card-figure img { opacity: 1; }
+
+    #footnotediv {
+        background: #1A1A18;
+        border-color: #3A3833;
+        color: var(--ink);
+        box-shadow: #000 0 0 10px;
+    }
+
+    /* 正文里少数写死的深色文字（目录、脚注标记等） */
+    #toc-wrapper, #toc-wrapper a { color: #9A948A !important; }
+}
